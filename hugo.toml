@@ -1,0 +1,26 @@
+baseURL = 'https://blog.adrianvillanueva.com/'
+locale = 'en-us'
+title = 'My New Hugo Project'
+theme = "hugo-bearcub"
+
+[params]
+favicon = "images/favicon.png"
+
+[params.author]
+name = "Your Name"
+email = "your@email.com"
+
+[[menu.main]]
+name = "Home"
+pageRef = "/"
+weight = 1
+
+[[menu.main]]
+name = "Posts"
+pageRef = "/posts"
+weight = 2
+
+[[menu.main]]
+name = "About"
+pageRef = "/pages/about"
+weight = 3

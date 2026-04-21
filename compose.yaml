@@ -1,0 +1,35 @@
+services:
+  blog:
+    image: ghcr.io/adrianvillanueva997/blog.adrianvillanueva.com:latest
+    networks:
+      - proxy
+
+    ports:
+      - target: 80
+        mode: ingress
+
+    labels:
+      - traefik.enable=true
+      - traefik.http.middlewares.blog-redirect-https.redirectscheme.scheme=https
+      - traefik.http.middlewares.blog-redirect-https.redirectscheme.permanent=true
+      - traefik.http.routers.blog-http.middlewares=blog-redirect-https
+      - traefik.http.routers.blog-http.rule=Host(`blog.adrianvillanueva.com`)
+      - traefik.http.routers.blog-http.entrypoints=http
+      - traefik.http.routers.blog-https.rule=Host(`blog.adrianvillanueva.com`)
+      - traefik.http.routers.blog-https.tls.certresolver=letsencrypt
+      - traefik.http.routers.blog-https.tls=true
+      - traefik.http.routers.blog-https.entrypoints=https
+      - "traefik.http.services.blog.loadbalancer.server.port=80"
+      - traefik.docker.network=proxy
+
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+
+networks:
+  proxy:
+    external: true
